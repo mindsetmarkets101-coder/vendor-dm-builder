@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vendor DM & Caption Builder</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-hover: #16a34a;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      margin: 0 0 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0 0 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #e2e8f0;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      min-height: 46px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #052e16;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .output-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      white-space: pre-line;
+      font-size: 0.94rem;
+      margin-bottom: 10px;
+    }
+
+    .btn-copy {
+      background: #334155;
+      color: var(--text);
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    .btn-copy.copied {
+      background: var(--accent);
+      color: #052e16;
+    }
+
+    .out-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+
+    .footer-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Vendor DM & Caption Builder</h1>
+    <p class="subtitle">Generate fast, ready-to-paste buyer replies and promo captions on your phone.</p>
+
+    <div class="card">
+      <label for="brand">Store / Brand Name</label>
+      <input id="brand" type="text" placeholder="e.g., LuxeGlow Store" />
+
+      <label for="product">Product Name</label>
+      <input id="product" type="text" placeholder="e.g., Vitamin C Brightening Serum" />
+
+      <label for="price">Price (include currency)</label>
+      <input id="price" type="text" placeholder="e.g., ₦12,500 or $25" />
+
+      <label for="delivery">Delivery Info</label>
+      <input id="delivery" type="text" placeholder="e.g., Lagos dispatch available; fee depends on location" />
+
+      <label for="tone">Message Style</label>
+      <select id="tone">
+        <option value="friendly">Friendly & Helpful</option>
+        <option value="direct">Direct & Sales-Focused</option>
+        <option value="clean">Clean & Premium</option>
+      </select>
+
+      <button class="btn btn-primary" id="generateBtn" type="button">Generate Messages</button>
+    </div>
+
+    <div class="card">
+      <div class="out-title">1. DM Reply (Price & Availability)</div>
+      <div class="output-box" id="dmReply"></div>
+      <button class="btn-copy" data-target="dmReply" type="button">Copy DM Reply</button>
+    </div>
+
+    <div class="card">
+      <div class="out-title">2. Order Details Prompt</div>
+      <div class="output-box" id="orderPrompt"></div>
+      <button class="btn-copy" data-target="orderPrompt" type="button">Copy Order Prompt</button>
+    </div>
+
+    <div class="card">
+      <div class="out-title">3. Short Promo Caption</div>
+      <div class="output-box" id="promoCaption"></div>
+      <button class="btn-copy" data-target="promoCaption" type="button">Copy Caption</button>
+    </div>
+
+    <p class="footer-note">Runs locally in your browser. Double-check prices and delivery terms before sending.</p>
+  </div>
+
+  <script>
+    const brandInput = document.getElementById("brand");
+    const productInput = document.getElementById("product");
+    const priceInput = document.getElementById("price");
+    const deliveryInput = document.getElementById("delivery");
+    const toneSelect = document.getElementById("tone");
+
+    const dmReplyEl = document.getElementById("dmReply");
+    const orderPromptEl = document.getElementById("orderPrompt");
+    const promoCaptionEl = document.getElementById("promoCaption");
+
+    function val(el, fallback) {
+      const text = el.value.trim();
+      return text.length ? text : fallback;
+    }
+
+    function buildMessages() {
+      const brand = val(brandInput, "Our Store");
+      const product = val(productInput, "this item");
+      const price = val(priceInput, "your requested price");
+      const delivery = val(deliveryInput, "Delivery fee applies based on location");
+      const tone = toneSelect.value;
+
+      if (tone === "direct") {
+        dmReplyEl.textContent =
+          `Yes, ${product} is available at ${brand} for ${price}.\n` +
+          `${delivery}.\n` +
+          `Want to lock yours in today? Send your delivery location to get the exact total.`;
+
+        orderPromptEl.textContent =
+          `To place your order for ${product} (${price}), send:\n` +
+          `1. Full Name\n` +
+          `2. Quantity\n` +
+          `3. Delivery Address / Area\n` +
+          `4. Active Phone Number`;
+
+        promoCaptionEl.textContent =
+          `${product} — ${price}.\n` +
+          `${delivery}.\n` +
+          `DM "ORDER" or tap the link to claim yours before stock runs low.`;
+      } else if (tone === "clean") {
+        dmReplyEl.textContent =
+          `Hello! ${product} from ${brand} is available at ${price}.\n` +
+          `Delivery details: ${delivery}.\n` +
+          `Let me know if you have any questions or would like to proceed with an order.`;
+
+        orderPromptEl.textContent =
+          `Thank you for your interest in ${product} (${price}). Please share:\n` +
+          `• Name\n` +
+          `• Quantity\n` +
+          `• Delivery location\n` +
+          `• Phone number`;
+
+        promoCaptionEl.textContent =
+          `Now available at ${brand}: ${product} (${price}).\n` +
+          `${delivery}.\n` +
+          `Send a DM to order or inquire.`;
+      } else {
+        dmReplyEl.textContent =
+          `Hi there! Thanks for reaching out to ${brand}. ${product} is available for ${price}.\n` +
+          `${delivery}.\n` +
+          `Would you like to order one today?`;
+
+        orderPromptEl.textContent =
+          `Awesome! To get ${product} (${price}) sent out for you, please share:\n` +
+          `1. Your name\n` +
+          `2. How many you want\n` +
+          `3. Your delivery location\n` +
+          `4. Your phone number`;
+
+        promoCaptionEl.textContent =
+          `Looking for ${product}? We have it at ${brand} for ${price}!\n` +
+          `${delivery}.\n` +
+          `Drop a comment or DM us to order.`;
+      }
+    }
+
+    document.getElementById("generateBtn").addEventListener("click", buildMessages);
+
+    document.querySelectorAll(".btn-copy").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const targetId = btn.getAttribute("data-target");
+        const textToCopy = document.getElementById(targetId).textContent;
+
+        try {
+          await navigator.clipboard.writeText(textToCopy);
+          const oldText = btn.textContent;
+          btn.textContent = "Copied!";
+          btn.classList.add("copied");
+          setTimeout(() => {
+            btn.textContent = oldText;
+            btn.classList.remove("copied");
+          }, 1500);
+        } catch (err) {
+          btn.textContent = "Select & Copy Above";
+        }
+      });
+    });
+
+    buildMessages();
+  </script>
+</body>
+</html>
