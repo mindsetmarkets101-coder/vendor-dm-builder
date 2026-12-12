@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vendor DM & Caption Builder</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; padding: 20px 16px 48px; max-width: 520px; margin: 0 auto; }
+    h1 { font-size: 1.45rem; font-weight: 700; margin-bottom: 6px; color: #ffffff; }
+    .subtitle { font-size: 0.92rem; color: #94a3b8; margin-bottom: 20px; line-height: 1.4; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 18px; margin-bottom: 18px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; color: #e2e8f0; margin-bottom: 6px; margin-top: 14px; }
+    label:first-of-type { margin-top: 0; }
+    input, select { width: 100%; background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 12px; color: #f8fafc; font-size: 0.95rem; outline: none; }
+    input:focus, select:focus { border-color: #22c55e; }
+    .btn-primary { width: 100%; background: #22c55e; color: #052e16; font-weight: 700; font-size: 1rem; border: none; border-radius: 10px; padding: 14px; margin-top: 18px; cursor: pointer; }
+    .btn-primary:active { opacity: 0.9; }
+    .out-title { font-size: 0.95rem; font-weight: 700; color: #f8fafc; margin-bottom: 10px; }
+    .out-box { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 12px; font-size: 0.9rem; line-height: 1.5; color: #e2e8f0; white-space: pre-wrap; margin-bottom: 10px; min-height: 64px; }
+    .btn-copy { background: #334155; color: #f8fafc; border: none; border-radius: 8px; padding: 8px 14px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    .btn-copy.copied { background: #22c55e; color: #052e16; }
+    .upsell-card { background: linear-gradient(135deg, #1e293b 0%, #0f2922 100%); border: 1px solid #22c55e; border-radius: 14px; padding: 20px 18px; margin-top: 24px; text-align: left; }
+    .upsell-badge { display: inline-block; background: rgba(34, 197, 94, 0.15); color: #4ade80; font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; letter-spacing: 0.03em; }
+    .upsell-title { font-size: 1.08rem; font-weight: 700; color: #ffffff; margin-bottom: 8px; line-height: 1.35; }
+    .upsell-text { font-size: 0.88rem; color: #cbd5e1; line-height: 1.5; margin-bottom: 16px; }
+    .btn-upsell { display: block; width: 100%; background: #22c55e; color: #052e16; text-align: center; text-decoration: none; font-weight: 700; font-size: 0.95rem; border-radius: 10px; padding: 13px; margin-bottom: 10px; }
+    .btn-secondary-link { display: block; width: 100%; background: #0f172a; color: #f8fafc; border: 1px solid #475569; text-align: center; text-decoration: none; font-weight: 600; font-size: 0.9rem; border-radius: 10px; padding: 11px; margin-bottom: 10px; }
+    .btn-secondary-link:last-child { margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <h1>Vendor DM & Caption Builder</h1>
+  <p class="subtitle">Generate fast, ready-to-paste buyer replies and promo captions on your phone.</p>
+
+  <div class="card">
+    <label for="storeName">Store / Brand Name</label>
+    <input type="text" id="storeName" placeholder="e.g., LuxeGlow Store" />
+
+    <label for="productName">Product Name</label>
+    <input type="text" id="productName" placeholder="e.g., Vitamin C Brightening Serum" />
+
+    <label for="price">Price (include currency)</label>
+    <input type="text" id="price" placeholder="e.g., ₦12,500 or $25" />
+
+    <label for="delivery">Delivery Info</label>
+    <input type="text" id="delivery" placeholder="e.g., Lagos dispatch available; fee depends on location" />
+
+    <label for="tone">Message Style</label>
+    <select id="tone">
+      <option value="friendly">Friendly & Helpful</option>
+      <option value="urgent">Urgent / Fast-Selling</option>
+      <option value="luxury">Polite & Premium</option>
+    </select>
+
+    <button type="button" id="generateBtn" class="btn-primary">Generate Messages</button>
+  </div>
+
+  <div class="card" id="resultsSection">
+    <div class="out-title">1. DM Reply (Price & Availability)</div>
+    <div class="out-box" id="out1">Tap "Generate Messages" above to create your DM reply.</div>
+    <button type="button" class="btn-copy" data-target="out1">Copy DM Reply</button>
+  </div>
+
+  <div class="card">
+    <div class="out-title">2. Follow-Up / Closing DM</div>
+    <div class="out-box" id="out2">Tap "Generate Messages" above to create your closing follow-up.</div>
+    <button type="button" class="btn-copy" data-target="out2">Copy Follow-Up</button>
+  </div>
+
+  <div class="card">
+    <div class="out-title">3. Instagram / WhatsApp Status Caption</div>
+    <div class="out-box" id="out3">Tap "Generate Messages" above to create your promo caption.</div>
+    <button type="button" class="btn-copy" data-target="out3">Copy Caption</button>
+  </div>
+
+  <div class="upsell-card">
+    <div class="upsell-badge">TIRED OF COPYING & PASTING?</div>
+    <div class="upsell-title">Automate Your WhatsApp & Instagram DMs 24/7</div>
+    <p class="upsell-text">Let a Done-For-You AI Sales Bot reply to buyer inquiries, share prices, and close orders automatically—even while you sleep.</p>
+    <a href="https://wa.me/2347011968461?text=Hi%2C%20I%20just%20used%20your%20Vendor%20DM%20Builder%20and%20I%27m%20interested%20in%20getting%20an%20AI%20Sales%20Bot%20for%20my%20store!" target="_blank" rel="noopener noreferrer" class="btn-upsell">Chat on WhatsApp for AI Bot Setup →</a>
+    <a href="https://instagram.com/GoalRushDaily" target="_blank" rel="noopener noreferrer" class="btn-secondary-link">Message Us on Instagram (@GoalRushDaily)</a>
+    <a href="https://selar.com/m/mindsetandmarkets" target="_blank" rel="noopener noreferrer" class="btn-secondary-link">View Offers & Tools on Selar</a>
+  </div>
+
+  <script>
+    (function () {
+      function buildMessages() {
+        var storeEl = document.getElementById("storeName");
+        var productEl = document.getElementById("productName");
+        var priceEl = document.getElementById("price");
+        var deliveryEl = document.getElementById("delivery");
+        var toneEl = document.getElementById("tone");
+
+        var store = (storeEl && storeEl.value ? storeEl.value.trim() : "") || "Our Store";
+        var product = (productEl && productEl.value ? productEl.value.trim() : "") || "this item";
+        var price = (priceEl && priceEl.value ? priceEl.value.trim() : "") || "available on request";
+        var delivery = (deliveryEl && deliveryEl.value ? deliveryEl.value.trim() : "") || "Fast dispatch available";
+        var tone = toneEl ? toneEl.value : "friendly";
+
+        var dm1 = "";
+        var dm2 = "";
+        var caption = "";
+
+        if (tone === "urgent") {
+          dm1 = "Hello! Thank you for messaging " + store + " 🙌\n\nYes, " + product + " is currently in stock at " + price + " (limited units left).\n🚚 Delivery: " + delivery + ".\n\nSend your name, delivery address, and phone number now so we can lock yours in before it sells out!";
+          dm2 = "Hi! Just checking in from " + store + " 👋\n\nStock for " + product + " (" + price + ") is moving fast today. Would you like me to reserve one for you before dispatch closes?";
+          caption = "⚡ SELLING FAST at " + store + "!\n\nGet your " + product + " for just " + price + " before today's batch finishes.\n🚚 " + delivery + "\n\nSend 'ORDER' in our DM right now to grab yours! 👇";
+        } else if (tone === "luxury") {
+          dm1 = "Good day, and welcome to " + store + " ✨\n\nThank you for your interest in our " + product + ". It is available at " + price + ".\n🚚 Delivery details: " + delivery + ".\n\nPlease share your preferred delivery address and contact number whenever you are ready to proceed.";
+          dm2 = "Warm greetings from " + store + " ✨\n\nWe wanted to follow up regarding your inquiry on the " + product + " (" + price + "). Please let us know if you need any assistance completing your order.";
+          caption = "Elevate your routine with " + product + " from " + store + " ✨\n\nPrice: " + price + "\nDelivery: " + delivery + "\n\nSend us a direct message to place your order today.";
+        } else {
+          dm1 = "Hi there! Welcome to " + store + " 😊\n\nYes, " + product + " is available! The price is " + price + ".\n🚚 Delivery: " + delivery + ".\n\nWould you like to place an order now? Just send your name, address, and phone number so we can process it right away!";
+          dm2 = "Hey! Just following up from " + store + " 😊\n\nAre you still interested in getting the " + product + " (" + price + ")? Let me know your location so I can help confirm delivery for you!";
+          caption = "Looking for " + product + "? We've got you covered at " + store + "! 😊✨\n\n💰 Price: " + price + "\n🚚 " + delivery + "\n\nSend us a DM now to order yours fast!";
+        }
+
+        document.getElementById("out1").textContent = dm1;
+        document.getElementById("out2").textContent = dm2;
+        document.getElementById("out3").textContent = caption;
+
+        var results = document.getElementById("resultsSection");
+        if (results && results.scrollIntoView) {
+          results.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      function markCopied(btn) {
+        if (!btn) return;
+        var original = btn.getAttribute("data-orig") || btn.textContent;
+        btn.setAttribute("data-orig", original);
+        btn.textContent = "Copied!";
+        btn.classList.add("copied");
+        setTimeout(function () {
+          btn.textContent = original;
+          btn.classList.remove("copied");
+        }, 1800);
+      }
+
+      function copyFromTarget(targetId, btn) {
+        var box = document.getElementById(targetId);
+        if (!box) return;
+        var text = box.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            markCopied(btn);
+          }).catch(function () {
+            fallbackCopy(text, btn);
+          });
+        } else {
+          fallbackCopy(text, btn);
+        }
+      }
+
+      function fallbackCopy(text, btn) {
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.top = "-9999px";
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(area);
+        markCopied(btn);
+      }
+
+      var genBtn = document.getElementById("generateBtn");
+      if (genBtn) {
+        genBtn.addEventListener("click", buildMessages);
+      }
+
+      var copyButtons = document.querySelectorAll(".btn-copy");
+      for (var i = 0; i < copyButtons.length; i++) {
+        copyButtons[i].addEventListener("click", function () {
+          var target = this.getAttribute("data-target");
+          copyFromTarget(target, this);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
