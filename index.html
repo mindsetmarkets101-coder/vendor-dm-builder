@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vendor DM & Caption Builder - Mindset & Markets</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#0f172a;color:#fff;padding:16px}
+.wrap{max-width:720px;margin:auto}.card{background:#1e293b;border-radius:18px;padding:18px;margin:14px 0}
+h1{font-size:26px;margin:6px 0}h2{margin:8px 0}.badge{display:inline-block;background:#22c55e;color:#06281a;font-weight:800;padding:6px 12px;border-radius:999px;font-size:12px}
+label{display:block;margin:14px 0 6px;font-weight:700}input,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:16px}
+button{background:#22c55e;border:0;color:#06281a;font-weight:800;padding:13px 16px;border-radius:12px;font-size:16px;cursor:pointer;margin-top:10px;width:100%}
+button.secondary{background:#334155;color:#fff}.out{background:#0f172a;border-radius:12px;padding:14px;min-height:90px;white-space:pre-wrap;margin-top:10px}
+.pill{display:block;background:#0f172a;border:1px solid #334155;border-radius:999px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.pill:hover{border-color:#22c55e}.cta{background:#052e1a;border:1px solid #22c55e;border-radius:18px;padding:18px;margin:14px 0}
+.cta a{display:block;text-align:center;text-decoration:none;font-weight:800;padding:14px;border-radius:12px;margin-top:10px}
+.green{background:#22c55e;color:#06281a}.dark{background:#0f172a;color:#fff;border:1px solid #334155}
+</style></head><body><div class="wrap">
+<h1>Vendor DM & Caption Builder</h1><p>For vendors & creators — reply fast, sell more.</p>
+<div class="card"><span class="badge">VENDOR PACK</span><h2>Your Shop Details</h2>
+<label>Store / Brand Name</label><input id="store" placeholder="e.g. GlowHub Beauty">
+<label>Product Name</label><input id="product" placeholder="e.g. Vitamin C Serum">
+<label>Price</label><input id="price" placeholder="e.g. ₦12,500">
+<label>Delivery Info</label><input id="delivery" placeholder="e.g. Same-day Lagos dispatch; nationwide delivery">
+<label>Product 2</label><input id="p2" placeholder="e.g. Niacinamide Serum - ₦10,000">
+<label>Product 3</label><input id="p3" placeholder="e.g. Sunscreen - ₦9,500">
+<button onclick="gen()">Generate Messages ↓</button>
+</div>
+
+<div class="card" id="results"><span class="badge">RESULTS</span><h2>1. DM Reply</h2><div class="out" id="dm">Tap Generate above.</div><button class="secondary" onclick="copyEl('dm')">Copy DM Reply</button>
+<h2>2. Follow-Up DM</h2><div class="out" id="fu">Tap Generate above.</div><button class="secondary" onclick="copyEl('fu')">Copy Follow-Up</button>
+<h2>3. Caption</h2><div class="out" id="cap">Tap Generate above.</div><button class="secondary" onclick="copyEl('cap')">Copy Caption</button>
+<h2>4. Bio Generator</h2><div class="out" id="bio">Tap Generate above.</div><button class="secondary" onclick="copyEl('bio')">Copy Bio</button>
+<h2>5. Thank You / After-Payment</h2><div class="out" id="ty">Tap Generate above.</div><button class="secondary" onclick="copyEl('ty')">Copy Thank You</button>
+<h2>6. Price List Template</h2><div class="out" id="pl">Tap Generate above.</div><button class="secondary" onclick="copyEl('pl')">Copy Price List</button>
+</div>
+
+<div class="card"><span class="badge">PACK - 50 CAPTIONS</span><h2>50 Captions - Tap to copy</h2><div id="caps"></div><div class="out" id="selCap">Tap a caption above.</div><button class="secondary" onclick="copyEl('selCap')">Copy Selected Caption</button></div>
+<div class="card"><span class="badge">PACK - 20 FOLLOW-UPS</span><h2>20 Follow-Ups - Tap to copy</h2><div id="fus"></div><div class="out" id="selFu">Tap a follow-up above.</div><button class="secondary" onclick="copyEl('selFu')">Copy Selected Follow-Up</button></div>
+
+<div class="cta"><span class="badge">TIRED OF COPYING & PASTING?</span><h2>Automate Your WhatsApp & Instagram DMs 24/7</h2><p>Let a Done-For-You AI Sales Bot reply automatically - even while you sleep.</p>
+<a class="green" href="https://wa.me/2340000000000?text=Hi%20I%20want%20AI%20Bot%20Setup">Chat on WhatsApp for AI Bot Setup</a>
+<a class="dark" href="https://instagram.com/mindsetandmarkets_">Message Us on Instagram (@mindsetandmarkets_)</a>
+<a class="dark" href="https://selar.com/m/emmanuel-chidubem2778346">View Offers & Tools on Selar</a></div>
+</div>
+<script>
+const captions=["Your glow is calling - DM to order","Clear skin is not luck, it is routine. Start today","This serum sold out last week, we have restocked!","Your skin deserves better - DM us now","Glow up season is here","No filter needed when your skin is this good","Small price, big glow","We deliver fast, you glow faster","Your next favourite product is here","Skin first, everything else later","We make ordering easy","Fast delivery, happy customers","Ready to glow? DM us now","Your glow journey starts here","DM to order - we reply fast","Restocked! Don't miss this batch","Glow is a routine, not luck","Treat your skin today","Fresh stock just landed","Lagos delivery today, nationwide tomorrow","This one is for my glow girls","Your skin will thank you","Order now, glow tomorrow","No stress ordering - DM us","Best seller is back in stock","Your glow is one DM away","We reply in minutes, not hours","Glow with confidence","Skincare that actually works","DM us for price list","Your routine starts here","Soft skin, happy you","Don't wait till it sells out again","We pack with love","Glow up with us","Real results, real reviews","Your skin, your confidence","Order before 4pm for same-day Lagos","New stock, same glow","DM is open - let's talk","Glow today, shine tomorrow","Skincare for busy people","Easy to order, easy to love","Your glow plug is here","We deliver nationwide","Small business, big glow","Glow is our language","DM us now - we are online","Your favourite vendor is here","Skin goals? We got you","Thank you for glowing with us"];
+const followups=["Hi! Just checking, are you still interested?","Hey, we still have it in stock, want me to reserve one?","Hi dear, delivery for Lagos is today, want me to add your order?","Just a gentle reminder, your glow is waiting","We have few pieces left, should I keep one for you?","Hi, do you want me to confirm delivery fee for your area?","Hey, did you see our new stock?","Hi, are you in Lagos or outside? I will confirm delivery","Are you ready to order today?","Hi, I saved one for you, do you still want it?","Hi, let me know if price or delivery is the issue","Your glow is one confirmation away","Hi, I am online now if you want to order","Still thinking about it? I can help you choose","Delivery is fast today, want me to book yours?","Hi, should I send you the price list?","Your order is waiting for your yes","Hi, we just restocked - want yours?","Let me know when you are ready to pay","Thank you for asking, I am here when you are ready"];
+function render(){
+ document.getElementById('caps').innerHTML=captions.map((c,i)=>`<div class="pill" onclick="pick('selCap','${i+1}. ${c.replace(/'/g,"")}')">${i+1}. ${c}</div>`).join('');
+ document.getElementById('fus').innerHTML=followups.map((c,i)=>`<div class="pill" onclick="pick('selFu','${i+1}. ${c.replace(/'/g,"")}')">${i+1}. ${c}</div>`).join('');
+}
+function pick(id,txt){document.getElementById(id).textContent=txt;}
+function copyEl(id){let t=document.getElementById(id).textContent;navigator.clipboard.writeText(t).then(()=>alert('Copied!'));}
+function gen(){
+ let s=document.getElementById('store').value||'GlowHub Beauty';
+ let p=document.getElementById('product').value||'Vitamin C Serum';
+ let pr=document.getElementById('price').value||'₦12,500';
+ let d=document.getElementById('delivery').value||'Same-day Lagos dispatch; nationwide delivery';
+ let p2=document.getElementById('p2').value||'Niacinamide Serum - ₦10,000';
+ let p3=document.getElementById('p3').value||'Sunscreen - ₦9,500';
+ document.getElementById('dm').textContent=`Hi! Thank you for messaging ${s} 💛\n\nYes, ${p} is available for ${pr}.\n\n${d}.\n\nWant me to reserve one for you?`;
+ document.getElementById('fu').textContent=`Hi! Just checking in — are you still interested in ${p} (${pr})?\n\nWe still have it in stock. Want me to confirm delivery for you?`;
+ document.getElementById('cap').textContent=`Your glow is calling ✨\n\n${p} - ${pr}\n\n${d}\n\nDM to order now — we reply fast!`;
+ document.getElementById('bio').textContent=`${s} ✨ | ${p} & more\n📦 ${d}\n📩 DM to order`;
+ document.getElementById('ty').textContent=`Thank you so much for ordering from ${s}! 💛\n\nYour ${p} (${pr}) is on its way.\n${d}\n\nThank you for trusting us. Please send a review when it arrives!`;
+ document.getElementById('pl').textContent=`${s.toUpperCase()} - PRICE LIST\n\n${p} - ${pr}\n${p2}\n${p3}\n\nDM to order | ${d}`;
+ document.getElementById('results').scrollIntoView({behavior:'smooth'});
+}
+render();
+</script></body></html>
